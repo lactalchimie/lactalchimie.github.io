@@ -10,6 +10,8 @@
 <meta property="og:description" content="Dépolluer la scotta et produire des exopolysaccharides anti-phage avec une microalgue rouge.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2304171d'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23cf86bb' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23d8345f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -38,14 +40,15 @@ nav.scroll a.on,nav.scroll a:hover{color:var(--ink);background:rgba(60,192,207,.
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
 .bar{position:fixed;top:0;left:0;height:3px;background:var(--teal);z-index:6;width:0}
 .rail{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:9px}
-.rail a{display:block;width:11px;height:11px;border-radius:50%;border:2px solid var(--teal);opacity:.55}
+.rail a{position:relative;display:block;width:11px;height:11px;border-radius:50%;border:2px solid var(--teal);opacity:.55}
+.rail a::after{content:"";position:absolute;inset:-14px}
 .rail a.on{background:var(--sand);border-color:var(--sand);opacity:1}
 main{position:relative;z-index:2}
 .step{min-height:100vh;display:flex;align-items:center;padding:96px max(6vw,20px) 64px}
 .step.r{justify-content:flex-end}
 .card{width:min(500px,100%);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px)}
 .card.wide{width:min(620px,100%)}
-.kick{color:var(--teal);font-weight:600;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 8px}
+.kick{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 8px}
 h1,h2{font-family:"Space Grotesk",sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 14px}
 h1{font-size:clamp(34px,5.6vw,60px);font-weight:700;max-width:14ch}
 h2{font-size:clamp(25px,3.2vw,36px);font-weight:700}
@@ -69,18 +72,18 @@ ul.pts,ol.pts{padding-left:20px;margin:8px 0 12px}ul.pts li,ol.pts li{margin:5px
 .stats div{border-radius:12px;padding:10px 12px;background:rgba(230,205,150,.08);border:1px solid rgba(230,205,150,.25)}
 .stats b{display:block;font:700 19px/1.2 "Space Grotesk",sans-serif;color:var(--sand)}.stats span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
 .cmp{margin:12px 0 4px;font-size:14px}.cmp div{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:10px;align-items:center;margin:6px 0}
-.cmp i{display:block;height:12px;border-radius:99px}.cmp .a{background:var(--teal)}.cmp .b{background:var(--sand)}.cmp small{color:var(--mute);font-size:12px;display:block;margin-top:4px}
+.cmp i{display:block;height:12px;border-radius:99px}.cmp .a{background:var(--teal)}.cmp .b{background:var(--sand)}.cmp small{color:var(--mute);font-size:13px;display:block;margin-top:4px}
 .ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .ab>div{border-radius:14px;padding:12px;background:rgba(255,255,255,.04);border-top:3px solid var(--sand)}.ab>div+div{border-color:var(--plum)}
 .ab b{display:block;font:600 14px "Space Grotesk",sans-serif;margin-bottom:4px}.ab ol{margin:0;padding-left:18px;font-size:14px}.ab li{margin:4px 0}
 table.tb{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
-.tb th{text-align:left;font-weight:600;color:var(--teal);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tb th{text-align:left;font-weight:600;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
 .tb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.tb td:first-child{font-weight:600;white-space:nowrap}
-.tb small{display:block;color:var(--mute);font-size:12.5px}
+.tb small{display:block;color:var(--mute);font-size:13px}
 details{margin:12px 0 0;font-size:13.5px;color:var(--mute)}summary{cursor:pointer;color:var(--ink);font-weight:600}
 .lit{margin:12px 0}.lit .row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .lit .pair i{display:block;height:11px;border-radius:99px;margin:3px 0}.lit .p1{background:#5b7f87}.lit .p2{background:var(--teal)}.lit .e1{background:#8d6a84}.lit .e2{background:var(--plum)}
-.lit .pair span{font-size:12.5px;color:var(--mute)}
+.lit .pair span{font-size:13px;color:var(--mute)}
 .tl{list-style:none;padding:0;margin:12px 0;position:relative}
 .tl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
 .tl .dot{width:14px;height:14px;border-radius:50%;margin-top:5px;background:#3a5a63}
@@ -107,7 +110,7 @@ body{background:radial-gradient(90% 60% at 80% 0%,#0b3d4a 0%,#04171d 60%) fixed}
 #hud i{position:absolute;width:26px;height:26px;border:2px solid rgba(60,192,207,.45)}
 #hud .c1{left:16px;top:64px;border-right:0;border-bottom:0}#hud .c2{right:16px;top:64px;border-left:0;border-bottom:0}
 #hud .c3{left:16px;bottom:16px;border-right:0;border-top:0}#hud .c4{right:16px;bottom:16px;border-left:0;border-top:0}
-#hudt{position:absolute;left:52px;bottom:18px;font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;color:rgba(155,183,189,.85)}
+#hudt{position:absolute;left:52px;bottom:18px;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;color:rgba(155,183,189,.85)}
 .card{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(160deg,rgba(9,44,55,.86),rgba(4,22,29,.86));border:1px solid rgba(160,220,230,.2)}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--acc),transparent 85%)}
 .card::after{content:attr(data-n);position:absolute;right:20px;top:10px;font:700 58px/1 "Space Grotesk",sans-serif;color:var(--acc);opacity:.1;pointer-events:none}
@@ -123,6 +126,141 @@ h2{background:none}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--plum);color:#2a0f24;font-weight:600;text-decoration:none}
 @media(max-width:700px){.askb .lg{display:none}.askb .sm{display:inline}.askb{padding:0 14px}#hudt,#hud i{display:none}.card::after{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ===== v5 : mobile-first, navigation, interactions, visualiseur 3D ===== */
+.step{min-height:100vh;min-height:100svh}
+.brand{display:inline-flex;align-items:center;gap:.35em;min-height:44px}
+.askb{min-height:44px;min-width:44px;justify-content:center}
+.lang button{min-height:44px}
+summary{padding:12px 0}
+.hero>div{transition:none}
+.menub{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(4,26,33,.7);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+.menub span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s}
+.menub[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menub[aria-expanded=true] span:nth-child(2){opacity:0}.menub[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menub:hover{border-color:var(--teal)}
+.drawer{position:fixed;inset:0;z-index:70;visibility:hidden}
+.drawer.open{visibility:visible}
+.dr-bg{position:absolute;inset:0;background:rgba(1,8,11,.62);opacity:0;transition:opacity .25s}
+.drawer.open .dr-bg{opacity:1}
+.dr-p{position:absolute;top:0;right:0;bottom:0;width:min(400px,92vw);background:linear-gradient(170deg,#082c37,#04171d);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;padding:16px 16px 20px}
+.drawer.open .dr-p{transform:none}
+.dr-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.dr-h h2{font-size:20px;margin:0}.dr-h h2::after{display:none}
+.dr-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.dr-p ol{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:1}
+.dr-p a{display:flex;align-items:center;gap:14px;min-height:48px;padding:6px 10px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:500}
+.dr-p a i{font:700 13px "Space Grotesk",sans-serif;color:var(--teal);width:24px;font-style:normal}
+.dr-p a:hover{background:rgba(60,192,207,.12);color:var(--ink)}
+.dr-p a.on{background:rgba(60,192,207,.2);color:var(--ink)}
+.dr-p a.on i{color:var(--sand)}
+.dr-foot{font-size:13px;color:var(--mute);margin:10px 4px 0}
+/* bouton d'ouverture du modèle 3D */
+.btn3d{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 6px;padding:12px 16px;min-height:56px;text-align:left;border-radius:16px;border:1px solid var(--cell);background:linear-gradient(120deg,rgba(216,52,95,.2),rgba(216,52,95,.05));color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn3d:hover{transform:translateY(-2px);border-color:#ff7b9d}
+.btn3d .ic{font-size:26px;color:#ff7b9d;line-height:1}
+.btn3d b{display:block;font:700 16px "Space Grotesk",sans-serif}.btn3d small{display:block;color:var(--mute);font-size:13px}
+.btn3d.wait{opacity:.7}
+body.nogl .btn3d{display:none}
+/* visualiseur */
+html.cv-lock,html.cv-lock body{overflow:hidden}
+#cv{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(90% 70% at 50% 35%,#0b4c5b 0%,#04171d 78%);height:100vh;height:100dvh}
+#cv[hidden]{display:none}
+.cv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px max(4vw,14px) 6px}
+.cv-top .kick{margin:0 0 2px;font-size:13px}.cv-top h2{margin:0;font-size:clamp(19px,4.6vw,28px)}.cv-top h2::after{display:none}
+.cv-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(4,26,33,.7);color:var(--ink);font-size:18px;cursor:pointer}
+.cv-stage{position:relative;min-height:0;overflow:hidden}
+#cvc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#cvc:active{cursor:grabbing}
+.cv-pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;color:#fff;font:700 14px "Space Grotesk",sans-serif;display:grid;place-items:center;transition:opacity .2s;will-change:transform}
+.pin span{position:relative;z-index:1}
+.pin::before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(4,23,29,.82);border:2px solid var(--c);box-shadow:0 0 0 0 var(--c);transition:transform .2s,background .2s}
+.pin span{position:relative}
+.pin{z-index:1}.pin.back{opacity:.3}
+.pin:hover::before{transform:scale(1.15)}
+.pin.on::before{background:var(--c);transform:scale(1.2)}.pin.on{color:#1a0610}
+.cv-tools .sm{display:none}
+.cv-hint{display:none;position:absolute;left:0;right:0;bottom:60px;margin:0;max-width:none;padding:0 14px;text-align:center;font-size:13px;color:rgba(233,243,244,.75);pointer-events:none;text-shadow:0 1px 6px #04171d}
+.cv-tools{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+.cv-tools button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(4,26,33,.82);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.cv-tools button:hover{border-color:var(--teal)}
+.cv-tools button[aria-pressed=true]{background:rgba(60,192,207,.22);border-color:var(--teal)}
+.cv-panel{background:rgba(4,23,29,.9);border-top:1px solid var(--line);padding:8px max(4vw,14px) 12px;max-height:38vh;max-height:38dvh;overflow:auto;overscroll-behavior:contain}
+.cv-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);font:700 13px "Space Grotesk",sans-serif;font-style:normal}
+.chip[aria-pressed=true]{background:rgba(255,255,255,.14);border-color:var(--c)}
+.chip[aria-pressed=true] i{background:var(--c);color:#1a0610}
+.cv-info{font-size:15px}.cv-info p{margin:0 0 8px}.cv-info h3{margin:6px 0 6px;font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.tags .t1{background:rgba(60,192,207,.18);border:1px solid rgba(60,192,207,.5);color:var(--teal)}
+.tags .t2{background:rgba(230,205,150,.12);border:1px solid rgba(230,205,150,.45);color:var(--sand)}
+.cv-info .src{font-size:13px;color:var(--mute)}
+.cv-note{margin:6px 0 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:520px){.cv-tools .lg{display:none}.cv-tools .sm{display:inline}.cv-tools button{padding:0 12px}}
+@media(hover:none){.kbd{display:none}}
+@media(min-width:900px){
+  .cv-hint{display:block}
+  #cv{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
+  .cv-top{grid-column:1/-1}
+  .cv-stage{grid-column:1;grid-row:2}
+  .cv-panel{grid-column:2;grid-row:2;max-height:none;border-top:0;border-left:1px solid var(--line);padding:14px 20px}
+  .cv-chips{flex-direction:column;overflow:visible}
+  .chip{width:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #cv{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr)}
+  .cv-top{grid-column:1/-1;padding-top:6px}.cv-top .kick{display:none}
+  .cv-stage{grid-column:1;grid-row:2}.cv-panel{grid-column:2;grid-row:2;max-height:none;border-top:0;border-left:1px solid var(--line)}
+  .cv-hint{display:none}
+}
+/* onglets A / B, conditions, graphique et spectre explorables */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg button:hover{color:var(--ink);border-color:var(--teal)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:rgba(60,192,207,.22);border-color:var(--teal);color:var(--ink)}
+.ab.tabbed>div[hidden]{display:none}
+.ab.tabbed.both{grid-template-columns:minmax(0,1fr)}
+.ab.tabbed>div{animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hintline{font-size:13px;color:var(--mute);margin:8px 0 0}
+.rowb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.rowb::after{content:"＋";color:var(--teal);font-weight:700}
+.rowb[aria-expanded=true]::after{content:"−"}
+tr.det td{padding:0 8px 12px;border-bottom:1px solid var(--line)}
+tr.det[hidden]{display:none}
+.mix{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mix span{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.mix .asw{background:rgba(60,192,207,.18);border-color:rgba(60,192,207,.5)}.mix .lac{background:rgba(230,205,150,.16);border-color:rgba(230,205,150,.5)}.mix .sco{background:rgba(207,134,187,.18);border-color:rgba(207,134,187,.55)}
+tr.det p{margin:0 0 4px;font-size:14px;color:var(--mute)}
+.lit2{margin:12px 0}
+.lrow{margin:8px 0}
+.lbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";gap:4px 10px;align-items:end;width:100%;padding:8px 10px;border:1px solid transparent;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.lbar:hover,.lbar[aria-pressed=true]{background:rgba(255,255,255,.05);border-color:var(--line)}
+.lbar .ln{grid-area:n;font-weight:600;font-size:14px}.lbar .lv{grid-area:v;text-align:right;white-space:nowrap;font:700 16px "Space Grotesk",sans-serif;color:var(--sand)}
+.lbar .tr{grid-area:t;position:relative;display:block;height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.lbar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--teal);transition:width .6s ease}
+.lbar.e .tr i{background:var(--plum)}.lbar.r .tr i{background:var(--sand);transition:none}
+.ldet{min-height:3.2em;font-size:14px;color:var(--mute);margin:6px 2px 0}
+.ldet b{color:var(--ink)}
+.ftir{margin:14px 0 4px}
+.ftir svg{display:block;width:100%;height:auto;border-radius:12px;background:rgba(255,255,255,.04)}
+.ftir .ax{stroke:rgba(160,220,230,.4);stroke-width:1}.ftir .cv{fill:none;stroke:var(--teal);stroke-width:2}
+.ftir .bd{stroke:var(--sand);stroke-width:1.5;stroke-dasharray:4 4;opacity:.35;transition:opacity .2s}.ftir .bd.on{opacity:1}
+.ftir text{fill:#9bb7bd;font:12px Inter,sans-serif}.ftir text.bl{fill:var(--sand);font-weight:600}
+.ftir .fdet{font-size:14px;color:var(--mute);margin:8px 2px 0;min-height:3em}
+@media(hover:hover){.card{transition:border-color .3s}.card:hover{border-color:rgba(160,220,230,.38)}}
+@media(max-width:700px){
+  .hero>div{padding:14px;margin:-14px}
+  .brand i{display:none}
+  header{gap:8px;padding:8px 12px}
+  .tb td:first-child{white-space:normal}
+  .cv-info{font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .drawer *,.menub span,.lbar .tr i,.btn3d,.ab.tabbed>div{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -135,20 +273,27 @@ h2{background:none}
   <div class="lang" role="group" aria-label="Langue / Language">
     <button id="bFR" aria-pressed="true">FR</button><button id="bEN" aria-pressed="false">EN</button>
   </div>
+  <button class="menub" id="menub" type="button" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-bg" id="drbg"></div>
+  <nav class="dr-p" id="drp" aria-labelledby="drt" role="dialog" aria-modal="true">
+    <div class="dr-h"><h2 id="drt"></h2><button class="dr-x" id="drx" type="button">✕</button></div>
+    <ol id="drl"></ol><p class="dr-foot" id="drf"></p>
+  </nav>
+</div>
 <div id="hud" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div id="hudt"></div></div>
 <div class="rail" id="rail"></div>
 <main id="main"><noscript><section class="step"><div class="card"><h2>Valorisation de la scotta par Porphyridium purpureum</h2><p>Activez JavaScript pour voir le site.</p></div></section></noscript></main>
 <footer id="foot"></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 /* ============ CONTENU À MODIFIER ============
    Tout le texte du site est ici. status : "done" (fait), "plan" (prévu), "todo" (à faire).
    Les chiffres affichés viennent de l'affiche scientifique (Canva) et de la littérature : ce ne sont pas des résultats de l'équipe. */
 const SITE = {
-  updated: "01/12/2026",
+  updated: "02/12/2026",
   team: [
     {name:"Meven Fichou", role:{fr:"Étudiant, BUT Génie biologique SAB",en:"Student, BUT Biological Engineering"}},
     {name:"Calvin Stéphan", role:{fr:"Étudiant, BUT Génie biologique SAB",en:"Student, BUT Biological Engineering"}},
@@ -296,6 +441,9 @@ const REFS = [
  "Liyanage N.M. et al. (2023) Mar. Drugs 21:461",
  "Ghosh T. et al. (2009) Glycobiology 19:2–15",
  "Mahony J., van Sinderen D. (2014) Front. Microbiol. 5:7",
+ "Gantt E., Conti S.F. (1965) J. Cell Biol. 26:365–381",
+ "Ma J. et al. (2020) Nature 579:146–151",
+ "Ultrastructure de P. purpureum sous cuivre (2021) Toxicol. Rep. 8:988–993",
  "Maulina et al. (2025) F1000Research 14:1323",
  "Schéma du fragment d'EPS simplifié d'après Glaser R. et al. (2009) Carbohydr. Res. 344:343–349 · Icons: Bioicons (Servier Medical Art CC BY 3.0, DBCLS CC BY 4.0, CC0) · Siphovirus TEM: Ncumby, Wikimedia Commons (CC BY-SA 3.0)"
 ];
@@ -339,8 +487,121 @@ function render(){
   main.querySelectorAll(".card,.hero>div").forEach(el=>{el.classList.add("rv");io.observe(el);});
   document.getElementById("bFR").setAttribute("aria-pressed",lang==="fr");
   document.getElementById("bEN").setAttribute("aria-pressed",lang==="en");
+  enhance();
+  drawerFill();
   measure();
 }
+
+/* ============ NAVIGATION (tiroir) ============ */
+const drawer=document.getElementById("drawer"), menub=document.getElementById("menub"), drl=document.getElementById("drl");
+let drawerFrom=null;
+function drawerFill(){
+  document.getElementById("drt").textContent=lang==="fr"?"Sections":"Sections";
+  document.getElementById("drf").textContent=lang==="fr"?"Projet SAÉ 5.01/6.01 · aucune manip faite, aucun résultat de l'équipe pour l'instant.":"SAÉ 5.01/6.01 project · no experiments done yet, no team results so far.";
+  document.getElementById("drx").setAttribute("aria-label",lang==="fr"?"Fermer le menu":"Close menu");
+  menub.setAttribute("aria-label",lang==="fr"?"Menu des sections":"Sections menu");
+  drl.innerHTML=SECTIONS.map((s,k)=>`<li><a href="#${s.id}"${k===active?' class="on" aria-current="true"':""}><i>${String(k+1).padStart(2,"0")}</i><span>${esc(T(s.nav))}</span></a></li>`).join("");
+}
+function drawerOpen(o){
+  if(o===drawer.classList.contains("open"))return;
+  drawer.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o);menub.setAttribute("aria-expanded",o);
+  document.documentElement.classList.toggle("cv-lock",o);
+  if(o){drawerFrom=document.activeElement;drawerFill();setTimeout(()=>{const a=drl.querySelector("a.on")||drl.querySelector("a");if(a){a.focus({preventScroll:true});a.scrollIntoView({block:"center"});}},30);}
+  else if(drawerFrom&&drawerFrom.focus){drawerFrom.focus({preventScroll:true});}
+}
+menub.addEventListener("click",()=>drawerOpen(!drawer.classList.contains("open")));
+document.getElementById("drbg").addEventListener("click",()=>drawerOpen(false));
+document.getElementById("drx").addEventListener("click",()=>drawerOpen(false));
+drl.addEventListener("click",e=>{if(e.target.closest("a"))drawerOpen(false);});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))drawerOpen(false);});
+function drawerOn(a){drl.querySelectorAll("a").forEach((el,k)=>{el.classList.toggle("on",k===a);if(k===a)el.setAttribute("aria-current","true");else el.removeAttribute("aria-current");});}
+
+/* ============ INTERACTIONS DES SECTIONS ============
+   Toutes les valeurs viennent du contenu existant (affiche, littérature) : rien n'est ajouté. */
+const FR=()=>lang==="fr";
+const CL=()=>FR()?" : ":": ";
+const num=(x,d)=>(d==null?String(x):x.toFixed(d)).replace(".",FR()?",":".");
+function enhance(){
+  /* modèle 3D de la cellule */
+  const mic=document.querySelector("#microalgue .card .chips");
+  if(mic){const b=document.createElement("button");b.type="button";b.className="btn3d";
+    b.innerHTML=`<span class="ic" aria-hidden="true">⬡</span><span><b>${FR()?"Explorer la cellule en 3D":"Explore the cell in 3D"}</b><small>${FR()?"Tourner, zoomer, découvrir ses structures":"Rotate, zoom, discover its structures"}</small></span>`;
+    b.addEventListener("click",()=>{if(window.__openCell)window.__openCell(b);else{window.__cellWanted=true;b.classList.add("wait");}});
+    mic.after(b);}
+
+  /* mode d'action : A / B / A + B */
+  const ab=document.querySelector("#action .ab");
+  if(ab){const P=[...ab.children],lab=P.map(p=>p.querySelector("b").textContent.split(":")[0].trim());
+    const sg=document.createElement("div");sg.className="seg";sg.setAttribute("role","group");sg.setAttribute("aria-label",FR()?"Choisir un scénario":"Choose a scenario");
+    const names=[lab[0],lab[1],FR()?"A + B":"A + B"];
+    const show=k=>{ab.classList.add("tabbed");ab.classList.toggle("both",k===2);P.forEach((p,j)=>{p.hidden=!(k===2||k===j);});[...sg.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===k));};
+    names.forEach((n,k)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>show(k));sg.appendChild(b);});
+    ab.before(sg);show(0);}
+
+  /* conditions de culture : composition au toucher */
+  const tb=document.querySelector("#culture table.tb");
+  if(tb){
+    const D=[
+      {mix:[["asw",FR()?"Eau de mer artificielle (ASW)":"Artificial sea water (ASW)"]],vs:FR()?"Référence pour comparer toutes les autres conditions.":"Baseline to compare all other conditions against."},
+      {mix:[["asw","ASW"],["lac",FR()?"Lactose 5 g·L⁻¹":"Lactose 5 g·L⁻¹"]],vs:FR()?"À comparer à C1 : même milieu, avec du lactose seul.":"Compare with C1: same medium, with lactose alone."},
+      {mix:[["asw","ASW"],["sco",FR()?"Scotta (5 g·L⁻¹ de lactose)":"Scotta (5 g·L⁻¹ lactose)"]],vs:FR()?"À comparer à C2 : même quantité de lactose, avec la matrice de la scotta.":"Compare with C2: same lactose amount, with the scotta matrix."},
+      {mix:[["asw","ASW"],["sco",FR()?"Scotta (10 g·L⁻¹)":"Scotta (10 g·L⁻¹)"]],vs:FR()?"À comparer à C3 : charge en scotta plus élevée.":"Compare with C3: higher scotta load."}];
+    const rows=[...tb.querySelectorAll("tr")].slice(1);
+    rows.forEach((tr,k)=>{const d=D[k];if(!d)return;
+      const td=tr.children[0],btn=document.createElement("button");btn.type="button";btn.className="rowb";btn.setAttribute("aria-expanded","false");btn.innerHTML=td.innerHTML;td.innerHTML="";td.appendChild(btn);
+      const dr=document.createElement("tr");dr.className="det";dr.hidden=true;
+      dr.innerHTML=`<td colspan="2"><div class="mix">${d.mix.map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join("")}</div><p>${d.vs}</p></td>`;
+      tr.after(dr);
+      btn.addEventListener("click",()=>{const o=dr.hidden;dr.hidden=!o;btn.setAttribute("aria-expanded",o);});});
+    const h=document.createElement("p");h.className="hintline";h.textContent=FR()?"Touchez une condition pour voir sa composition.":"Tap a condition to see its composition.";tb.before(h);}
+
+  /* résultats de la littérature : barres explorables */
+  const lit=document.querySelector("#resultats .lit");
+  if(lit){
+    const M={bio:{v:[0.44,1.70],unit:"g·L⁻¹",cls:"",n:FR()?"Biomasse":"Biomass"},eps:{v:[0.84,1.05],unit:"g·L⁻¹",cls:"e",n:"EPS"}};
+    const R={lac:{lo:87,hi:100,n:FR()?"Lactose éliminé":"Lactose removed"},cod:{lo:68,hi:92,n:FR()?"DCO réduite":"COD reduced"}};
+    const pub=FR()?"Valeur publiée (Gălan et al., 2022), pas un résultat de l'équipe.":"Published value (Gălan et al., 2022), not a team result.";
+    const html=`<div class="lit2"><div class="seg" role="group" aria-label="${FR()?"Jour de la culture":"Culture day"}"><button type="button" data-d="0" aria-pressed="false">${FR()?"Départ (jour 0)":"Start (day 0)"}</button><button type="button" data-d="1" aria-pressed="true">${FR()?"Jour 7":"Day 7"}</button></div>
+      ${Object.entries(M).map(([k,m])=>`<div class="lrow"><button type="button" class="lbar ${m.cls}" data-k="${k}" aria-pressed="false"><span class="ln">${m.n} (${m.unit})</span><span class="lv"></span><span class="tr"><i></i></span></button></div>`).join("")}
+      ${Object.entries(R).map(([k,r])=>`<div class="lrow"><button type="button" class="lbar r" data-k="${k}" aria-pressed="false"><span class="ln">${r.n}</span><span class="lv">${r.lo}–${r.hi} %</span><span class="tr"><i style="left:${r.lo}%;width:${r.hi-r.lo}%"></i></span></button></div>`).join("")}
+      <p class="ldet" aria-live="polite"></p></div>`;
+    const wrap=document.createElement("div");wrap.innerHTML=html;lit.replaceWith(wrap.firstElementChild);
+    const root=document.querySelector("#resultats .lit2"),det=root.querySelector(".ldet");let day=1,cur=null;
+    const upd=()=>{Object.entries(M).forEach(([k,m])=>{const b=root.querySelector(`.lbar[data-k="${k}"]`),x=m.v[day];b.querySelector(".lv").textContent=num(x,2);b.querySelector("i").style.width=(x/1.7*100)+"%";});};
+    const say=k=>{cur=k;root.querySelectorAll(".lbar").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+      if(!k){det.innerHTML=(FR()?"Touchez une barre pour lire la valeur. ":"Tap a bar to read the value. ")+pub;return;}
+      if(M[k]){const m=M[k],x=m.v[day],r=m.v[1]/m.v[0];
+        det.innerHTML=day?`<b>${m.n}${CL()}${num(x,2)} ${m.unit}</b> ${FR()?"au jour 7":"at day 7"}, ${k==="bio"?(FR()?`soit ${num(r,1)} fois`:`${num(r,1)} times`)+(FR()?" la valeur de départ":" the starting value"):(FR()?`soit +${Math.round((r-1)*100)} % par rapport au départ`:`that is +${Math.round((r-1)*100)} % versus the start`)} (${num(m.v[0],2)} ${m.unit}). ${pub}`
+            :`<b>${m.n}${CL()}${num(x,2)} ${m.unit}</b> ${FR()?"au départ (jour 0)":"at the start (day 0)"}. ${pub}`;}
+      else{const r=R[k];det.innerHTML=`<b>${r.n}${CL()}${r.lo}–${r.hi} %</b> ${FR()?"(fourchette publiée)":"(published range)"}. ${pub}`;}};
+    root.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{day=+b.dataset.d;root.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));upd();say(cur&&M[cur]?cur:cur);}));
+    root.querySelectorAll(".lbar").forEach(b=>b.addEventListener("click",()=>say(cur===b.dataset.k?null:b.dataset.k)));
+    upd();say(null);}
+
+  /* spectre FT-IR schématique : seules les positions des bandes sont réelles */
+  const an=document.querySelector("#analyses table.tb");
+  if(an){
+    const X=w=>24+(1500-w)/900*312,pts=[];
+    for(let x=24;x<=336;x+=2){const y=118-60*Math.exp(-Math.pow((x-X(1250))/9,2))-40*Math.exp(-Math.pow((x-X(820))/8,2));pts.push(x+","+y.toFixed(1));}
+    const B={s:{w:1250,t:FR()?"S=O":"S=O",d:FR()?"Une bande à 1250 cm⁻¹ (S=O) signale la présence de groupes sulfate dans l'échantillon.":"A band at 1250 cm⁻¹ (S=O) signals sulfate groups in the sample."},
+             c:{w:820,t:"C–O–S",d:FR()?"Une bande à 820 cm⁻¹ (C–O–S) indique que le sulfate est lié au sucre.":"A band at 820 cm⁻¹ (C–O–S) indicates that the sulfate is bound to the sugar."}};
+    const f=document.createElement("div");f.className="ftir";
+    f.innerHTML=`<h3>${FR()?"Où lire la sulfatation (FT-IR)":"Where to read sulfation (FT-IR)"}</h3>
+      <svg viewBox="0 0 360 150" role="img" aria-label="${FR()?"Schéma d'un spectre FT-IR avec deux bandes, à 1250 et 820 cm⁻¹":"Sketch of an FT-IR spectrum with two bands, at 1250 and 820 cm⁻¹"}">
+        <line class="ax" x1="24" y1="124" x2="336" y2="124"/><line class="ax" x1="24" y1="14" x2="24" y2="124"/>
+        ${[1500,1200,900,600].map(w=>`<text x="${X(w)}" y="142" text-anchor="middle">${w}</text>`).join("")}
+        <text x="336" y="12" text-anchor="end">${FR()?"nombre d'onde (cm⁻¹)":"wavenumber (cm⁻¹)"}</text>
+        ${Object.entries(B).map(([k,b])=>`<line class="bd" data-k="${k}" x1="${X(b.w)}" y1="14" x2="${X(b.w)}" y2="124"/><text class="bl" data-k="${k}" x="${X(b.w)+(k==="s"?-6:6)}" y="26" text-anchor="${k==="s"?"end":"start"}">${b.t}</text>`).join("")}
+        <polyline class="cv" points="${pts.join(" ")}"/></svg>
+      <div class="seg" role="group">${Object.entries(B).map(([k,b])=>`<button type="button" data-k="${k}" aria-pressed="false">${b.w} cm⁻¹ · ${b.t}</button>`).join("")}</div>
+      <p class="fdet" aria-live="polite">${FR()?"Schéma : seules les positions des deux bandes sont réelles, pas la forme du spectre. Touchez une bande.":"Sketch: only the positions of the two bands are real, not the spectrum shape. Tap a band."}</p>`;
+    an.after(f);
+    f.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";
+      f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b&&on));
+      f.querySelectorAll(".bd").forEach(l=>l.classList.toggle("on",on&&l.dataset.k===b.dataset.k));
+      f.querySelector(".fdet").textContent=on?B[b.dataset.k].d:(FR()?"Schéma : seules les positions des deux bandes sont réelles, pas la forme du spectre. Touchez une bande.":"Sketch: only the positions of the two bands are real, not the spectrum shape. Tap a band.");}));}
+}
+
 function setLang(l){ lang=l; try{localStorage.setItem("eps-lang",l)}catch(e){} render(); onScroll(); onLang(); }
 document.getElementById("bFR").addEventListener("click",()=>setLang("fr"));
 document.getElementById("bEN").addEventListener("click",()=>setLang("en"));
@@ -356,7 +617,7 @@ function onScroll(){
   const a=Math.round(prog);
   if(a!==active || !nav.querySelector(".on")){ active=a;
     nav.querySelectorAll("a").forEach((el,k)=>el.classList.toggle("on",k===a));
-    rail.querySelectorAll("a").forEach((el,k)=>el.classList.toggle("on",k===a)); setHud(); }
+    rail.querySelectorAll("a").forEach((el,k)=>el.classList.toggle("on",k===a)); setHud(); drawerOn(a); }
   const max=document.documentElement.scrollHeight-innerHeight;
   document.getElementById("bar").style.width=(max>0?y/max*100:0)+"%";
 }
@@ -365,14 +626,16 @@ addEventListener("resize",()=>{measure();onScroll();});
 render(); onScroll();
 addEventListener("load",()=>{measure();onScroll();});
 
-/* ============ SCÈNE 3D ============ */
+/* ============ SCÈNE 3D (chargée après le contenu) ============ */
+function init3D(){
 try{
   if(!window.THREE) throw new Error("no three");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const small = () => innerWidth<700;
   const canvas=document.getElementById("gl");
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  const dprCap=()=>Math.min(devicePixelRatio,small()?1.25:1.75);
+  renderer.setPixelRatio(dprCap());
   renderer.setClearColor(0x04171d,1);
   const scene=new THREE.Scene();
   scene.fog=new THREE.FogExp2(0x04171d,0.02);
@@ -428,7 +691,7 @@ try{
     g.setAttribute("position",new THREE.Float32BufferAttribute(this.p,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(this.n,3));g.setAttribute("color",new THREE.Float32BufferAttribute(this.c,3));
     g.setIndex(new THREE.BufferAttribute(this.k>65535?new Uint32Array(this.i):new Uint16Array(this.i),1));return new THREE.Mesh(g,mat);};
   const vcMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.05});
-  const sphG=new THREE.SphereGeometry(1,14,10), cylG=new THREE.CylinderGeometry(1,1,1,8,1);
+  const sphG=new THREE.SphereGeometry(1,10,8), cylG=new THREE.CylinderGeometry(1,1,1,6,1);
   const CC={C:0x5f6e73,O:0xe3363c,H:0xf1f4f4,S:0xf2cf2e};
   const atom=(B,p,hex,r)=>B.add(sphG,new THREE.Matrix4().compose(p,new THREE.Quaternion(),V(r,r,r)),hex);
   const bond=(B,a,b,r,hex)=>{const d=b.clone().sub(a),l=d.length();if(l<1e-4)return;B.add(cylG,new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(Y,d.normalize()),V(r,l,r)),hex||0xc9d6d9);};
@@ -496,11 +759,11 @@ try{
     scene.add(grp);anim.push(t=>{grp.position.copy(cam.position);grp.children.forEach(m=>{m.material.opacity=.045+.025*Math.sin(t*.35+m.userData.ph);});}); }
 
   /* --- briques réutilisables --- */
-  function starGeo(r,arms,sharp){const g=new THREE.SphereGeometry(1,64,48),p=g.attributes.position,v=new THREE.Vector3(),ax=[];
+  function starGeo(r,arms,sharp,ws,hs){const g=new THREE.SphereGeometry(1,ws||64,hs||48),p=g.attributes.position,v=new THREE.Vector3(),ax=[];
     for(let k=0;k<arms;k++){const y=1-2*(k+.5)/arms,rr=Math.sqrt(1-y*y),a=k*2.399963;ax.push(V(Math.cos(a)*rr,y,Math.sin(a)*rr));}
     for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();let m=0;ax.forEach(a=>{m=Math.max(m,Math.pow(Math.max(0,v.dot(a)),sharp));});v.multiplyScalar(r*(.38+.62*m));p.setXYZ(i,v.x,v.y,v.z);}
     g.computeVertexNormals();return g;}
-  const starSmall=starGeo(1,9,8);
+  const starSmall=starGeo(1,9,8,28,20);   // version allégée pour les cellules instanciées
   const cellBody=()=>fres({col:0x7a1236,rim:0xff9db8,a:.22,p:2.1});
   const chloroM=()=>fres({col:0xb3173f,rim:0xff7b9d,a:.9,p:1.6,stripe:40});
   // phage de type siphovirus : capside icosaédrique, longue queue striée, plaque basale et fibres
@@ -547,7 +810,7 @@ try{
   { const n=small()?70:130,g=at(new THREE.Group(),0);
     const sheath=new THREE.InstancedMesh(new THREE.SphereGeometry(1,16,12),fres({col:0xd9a0cc,rim:0xf6d6ee,a:.03,p:2.6}),n),
           core=new THREE.InstancedMesh(starSmall,chloroM(),n),
-          body=new THREE.InstancedMesh(new THREE.SphereGeometry(1,30,22),cellBody(),n);
+          body=new THREE.InstancedMesh(new THREE.SphereGeometry(1,22,16),cellBody(),n);
     sheath.renderOrder=1;core.renderOrder=2;body.renderOrder=3;g.add(sheath,core,body);
     const d=new THREE.Object3D(),seeds=[];
     for(let k=0;k<n;k++)seeds.push({x:rnd(-21,21),y:rnd(-11,11),z:rnd(-18,12),s:rnd(.38,.95),o:rnd(0,6),e:new THREE.Euler(rnd(0,6),rnd(0,6),rnd(0,6))});
@@ -821,10 +1084,10 @@ try{
   const cur={pos:camFor(0).pos.clone(),look:camFor(0).look.clone()};
   const mouse={x:0,y:0};
   addEventListener("pointermove",e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5;},{passive:true});
-  const size=()=>{renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};
+  const size=()=>{renderer.setPixelRatio(dprCap());renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};
   size();addEventListener("resize",size);
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-  const clock=new THREE.Clock();let T0=0;
+  const clock=new THREE.Clock();let T0=0;const VIEW={open:false};
   const tick=()=>{
     const dt=Math.min(clock.getDelta(),.05);T0+=reduce?dt*.25:dt;
     const i=Math.floor(prog),f=ease(prog-i),a=camFor(i),b=camFor(Math.min(N-1,i+1));
@@ -833,13 +1096,222 @@ try{
     const k=reduce?1:1-Math.pow(.02,dt);
     cur.pos.lerp(tp,k);cur.look.lerp(tl,k);
     cam.position.copy(cur.pos);cam.lookAt(cur.look);lamp.position.copy(cur.pos).add(V(0,4,-6));
+    if(VIEW.open){requestAnimationFrame(tick);return;}   // visualiseur ouvert : on ne dessine pas le fond
     labs.forEach(o=>{o.sp.visible=Math.abs(o.st-prog)<.75;});
+    stations.forEach(g=>{g.visible=Math.abs(g.userData.st-prog)<2.3;});   // seules les scènes proches sont dessinées
     anim.forEach(fn=>fn(T0,dt));
     renderer.render(scene,cam);
     requestAnimationFrame(tick);
   };
+  const stations=scene.children.filter(o=>o.isGroup&&o.userData.st!==undefined);
   tick();
+    /* ============ VISUALISEUR 3D : la cellule de P. purpureum ============
+     Illustration de principe, construite d'après la structure connue de la cellule (microscopie électronique).
+     Formes, proportions et positions sont indicatives. Chaque annotation distingue l'existence documentée
+     de la structure (Gantt & Conti 1965 ; Ma et al. 2020 ; Toxicol. Rep. 2021) de sa représentation schématique. */
+  const CELL_ITEMS=[
+    {id:"eps",n:1,col:"#cf86bb",surface:true,anchor:[3.9,2.5,1.4],
+      name:{fr:"Gaine d'EPS",en:"EPS sheath"},
+      txt:{fr:"La cellule est entourée d'une enveloppe mucilagineuse de polysaccharides. Ce sont les EPS sulfatés que notre projet veut produire à partir de la scotta, puis tester contre les phages. Les filaments dessinés sont schématiques : ni leur nombre ni leur longueur ne sont réels.",
+           en:"The cell is surrounded by a mucilaginous envelope of polysaccharides. These are the sulfated EPS our project aims to produce from scotta and then test against phages. The filaments drawn are schematic: neither their number nor their length is real."},
+      src:"Toxicol. Rep. 2021;8:988–993"},
+    {id:"chl",n:2,col:"#d8345f",surface:true,anchor:[-2.1,1.2,1.9],
+      name:{fr:"Chloroplaste en étoile",en:"Star-shaped chloroplast"},
+      txt:{fr:"Un chloroplaste porte les pigments photosynthétiques, dont la phycoérythrine qui donne à la cellule sa couleur rouge. Les stries du modèle évoquent les thylacoïdes : leur nombre et leur disposition réels ne sont pas représentés.",
+           en:"A chloroplast carries the photosynthetic pigments, including phycoerythrin, which gives the cell its red colour. The stripes in the model hint at the thylakoids: their real number and arrangement are not shown."},
+      src:"Gantt & Conti, 1965"},
+    {id:"pbs",n:3,col:"#ff9db8",surface:true,anchor:[-1.0,-2.3,2.0],hl:"chl",
+      name:{fr:"Thylacoïdes et phycobilisomes",en:"Thylakoids and phycobilisomes"},
+      txt:{fr:"Sur les membranes des thylacoïdes, des antennes collectrices de lumière, les phycobilisomes, renferment la phycoérythrine. Leur structure a été résolue à 2,8 Å par cryo-microscopie électronique. Ils ne sont pas dessinés un par un dans le modèle.",
+           en:"On the thylakoid membranes, light-harvesting antennae called phycobilisomes contain phycoerythrin. Their structure was solved at 2.8 Å by cryo-electron microscopy. They are not drawn individually in the model."},
+      src:"Ma et al., Nature 2020;579:146–151"},
+    {id:"pyr",n:4,col:"#ffc4d6",surface:false,anchor:[0.2,0,1.2],
+      name:{fr:"Pyrénoïde",en:"Pyrenoid"},
+      txt:{fr:"Zone centrale du chloroplaste, décrite chez Porphyridium en microscopie électronique. Chez les microalgues, le pyrénoïde est associé à la fixation du carbone (CO₂). Sa taille et sa forme sont indicatives.",
+           en:"Central region of the chloroplast, described in Porphyridium by electron microscopy. In microalgae, the pyrenoid is associated with carbon (CO₂) fixation. Its size and shape are indicative."},
+      src:"Gantt & Conti, 1965"},
+    {id:"nuc",n:5,col:"#9d92ee",surface:true,anchor:[1.2,2.3,1.5],
+      name:{fr:"Noyau",en:"Nucleus"},
+      txt:{fr:"Le noyau contient l'ADN de la cellule ; un nucléole y est visible en microscopie électronique. Sa position dans le modèle est indicative.",
+           en:"The nucleus holds the cell's DNA; a nucleolus is visible in it by electron microscopy. Its position in the model is indicative."},
+      src:"Toxicol. Rep. 2021;8:988–993"}
+  ];
+  const CV={ready:false,sel:null,auto:false,epsOn:true,renderer:null,raf:0,opener:null,needs:true};
+  const CVT={
+    kick:{fr:"Modèle 3D · illustration de principe",en:"3D model · schematic illustration"},
+    title:{fr:"La cellule de Porphyridium purpureum",en:"The Porphyridium purpureum cell"},
+    close:{fr:"Fermer",en:"Close"},reset:{fr:"Réinitialiser la vue",en:"Reset view"},
+    auto:{fr:"Rotation automatique",en:"Auto-rotate"},resetS:{fr:"Vue",en:"View"},autoS:{fr:"Auto",en:"Auto"},eps:{fr:"Gaine d'EPS",en:"EPS sheath"},
+    hint:{fr:"Glisser : tourner · Pincer ou molette : zoomer · Deux doigts : déplacer · Double toucher : recentrer",en:"Drag: rotate · Pinch or wheel: zoom · Two fingers: pan · Double tap: reset"},
+    hintK:{fr:"Clavier : flèches pour tourner, + et − pour zoomer, 0 pour recentrer.",en:"Keyboard: arrows to rotate, + and − to zoom, 0 to reset."},hintG:{fr:"Glisser : tourner · Pincer : zoomer · Deux doigts : déplacer · Double toucher : recentrer.",en:"Drag: rotate · Pinch: zoom · Two fingers: pan · Double tap: reset."},
+    intro:{fr:"Cellule de <em>Porphyridium purpureum</em> (5–10 µm). Touchez un repère numéroté, ou une structure de la liste, pour la découvrir.",en:"<em>Porphyridium purpureum</em> cell (5–10 µm). Tap a numbered marker, or a structure in the list, to explore it."},
+    doc:{fr:"Structure documentée",en:"Documented structure"},sch:{fr:"Forme schématique",en:"Schematic shape"},
+    note:{fr:"Illustration de principe d'après la structure connue de la cellule (microscopie électronique). Formes, proportions et positions sont indicatives : ce n'est pas une reconstruction microscopique.",en:"Schematic illustration based on the known cell structure (electron microscopy). Shapes, proportions and positions are indicative: this is not a microscopic reconstruction."},
+    src:{fr:"Sources",en:"Sources"},
+    alt:{fr:"Modèle 3D schématique de la cellule : gaine d'EPS, chloroplaste en étoile, pyrénoïde et noyau. Manipulable à la souris, au toucher ou au clavier.",en:"Schematic 3D model of the cell: EPS sheath, star-shaped chloroplast, pyrenoid and nucleus. Can be manipulated with mouse, touch or keyboard."}
+  };
+  const cvEl={};
+
+  function buildCell(){
+    const grp=new THREE.Group(),P={};
+    const body=new THREE.Mesh(new THREE.SphereGeometry(3.1,64,48),fres({col:0x7a1236,rim:0xff9db8,a:.16,p:2.2}));grp.add(body);
+    const chl=new THREE.Mesh(starGeo(2.85,9,7),fres({col:0xb3173f,rim:0xff7b9d,a:.8,p:1.5,stripe:40}));chl.rotation.set(.5,.3,.2);chl.renderOrder=2;grp.add(chl);
+    const pyr=new THREE.Mesh(new THREE.SphereGeometry(1.15,32,22),fres({col:0xffc4d6,rim:0xfff0f4,a:.95,p:1.3}));pyr.renderOrder=1;grp.add(pyr);
+    const nuc=new THREE.Group();nuc.position.set(1.2,2.3,1.5);nuc.renderOrder=3;
+    const nm=new THREE.Mesh(new THREE.SphereGeometry(.8,28,20),fres({col:0x5a4fb0,rim:0xb7b0ff,a:.6,p:1.8}));nm.renderOrder=3;nuc.add(nm);
+    const nl=new THREE.Mesh(new THREE.SphereGeometry(.27,18,14),fres({col:0xb7b0ff,rim:0xeeeaff,a:.9,p:1.2}));nl.position.set(.12,.05,.1);nl.renderOrder=4;nuc.add(nl);grp.add(nuc);
+    // gaine d'EPS : filaments sulfatés (schématiques), reproductibles (graine fixe)
+    let sd=7;const rd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};const rr=(a,b)=>a+rd()*(b-a);
+    const eps=new THREE.Group(),segs=[],beads=[];
+    for(let k=0;k<240;k++){const u=Math.acos(2*rd()-1),v=rd()*6.28,d=V(Math.sin(u)*Math.cos(v),Math.cos(u),Math.sin(u)*Math.sin(v)),t1=perp(d),L=rr(1.3,2.0);
+      const a=d.clone().multiplyScalar(3.1),b=a.clone().add(d.clone().multiplyScalar(L*.45)).add(t1.clone().multiplyScalar(rr(-.3,.3))),c=a.clone().add(d.clone().multiplyScalar(L)).add(t1.clone().multiplyScalar(rr(-.5,.5)));
+      segs.push(a.x,a.y,a.z,b.x,b.y,b.z,b.x,b.y,b.z,c.x,c.y,c.z);if(k%3===0)beads.push(b.x,b.y,b.z);}
+    const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(segs,3));
+    const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xe7a6d6,transparent:true,opacity:.5,depthWrite:false}));eps.add(lines);
+    const bg=new THREE.BufferGeometry();bg.setAttribute("position",new THREE.Float32BufferAttribute(beads,3));
+    const pts=new THREE.Points(bg,new THREE.PointsMaterial({color:0xffd23f,size:.34,map:dotTex,transparent:true,depthWrite:false}));eps.add(pts);grp.add(eps);
+    P.eps={g:eps,lines,pts};P.chl={m:chl};P.pyr={m:pyr};P.nuc={m:nm,m2:nl};P.body={m:body};
+    return {grp,P};
+  }
+  // opacité d'une structure : la structure choisie reste lisible, les autres s'estompent
+  function cvApply(){
+    const P=CV.model.P,sel=CV.sel,hl=sel&&(CELL_ITEMS.find(i=>i.id===sel).hl||sel);
+    const base={chl:.8,pyr:.95,nuc:.6,nl:.9,body:.16},dim=k=>(!hl||hl===k)?1:.3;
+    const setA=(m,k,b)=>{m.material.uniforms.uA.value=Math.min(1,b*(hl===k?1.1:dim(k)));};
+    setA(P.chl.m,"chl",base.chl);setA(P.pyr.m,"pyr",base.pyr);setA(P.nuc.m,"nuc",base.nuc);setA(P.nuc.m2,"nuc",base.nl);
+    P.body.m.material.uniforms.uA.value=hl?.08:base.body;
+    P.eps.lines.material.opacity=!hl?.5:hl==="eps"?.95:.12;P.eps.pts.material.opacity=!hl?1:hl==="eps"?1:.2;
+    P.eps.g.visible=CV.epsOn;CV.needs=true;
+  }
+
+  function cvBuildDom(){
+    const d=document.createElement("div");d.id="cv";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","cvt");
+    d.innerHTML=`<div class="cv-top"><div><p class="kick" id="cvk"></p><h2 id="cvt"></h2></div><button class="cv-x" id="cvx" type="button"></button></div>
+      <div class="cv-stage" id="cvs"><canvas id="cvc" tabindex="0" role="img"></canvas><div class="cv-pins" id="cvp"></div>
+        <p class="cv-hint" id="cvh"></p>
+        <div class="cv-tools"><button type="button" id="cvr"></button><button type="button" id="cva" aria-pressed="false"></button><button type="button" id="cve" aria-pressed="true"></button></div></div>
+      <div class="cv-panel"><div class="cv-chips" id="cvch" role="group"></div><div class="cv-info" id="cvi" aria-live="polite"></div><p class="cv-note" id="cvn"></p></div>`;
+    document.body.appendChild(d);
+    ["k","t","x","s","c","p","h","r","a","e","ch","i","n"].forEach(k=>{cvEl[k]=d.querySelector("#cv"+k);});
+    cvEl.root=d;
+    cvEl.pins=CELL_ITEMS.map(it=>{const b=document.createElement("button");b.type="button";b.className="pin";b.innerHTML="<span>"+it.n+"</span>";b.style.setProperty("--c",it.col);b.addEventListener("click",()=>cvSelect(CV.sel===it.id?null:it.id));cvEl.p.appendChild(b);return b;});
+    cvEl.chips=CELL_ITEMS.map(it=>{const b=document.createElement("button");b.type="button";b.className="chip";b.style.setProperty("--c",it.col);b.innerHTML=`<i>${it.n}</i><span></span>`;b.addEventListener("click",()=>cvSelect(CV.sel===it.id?null:it.id));cvEl.ch.appendChild(b);return b;});
+    cvEl.x.addEventListener("click",cvClose);
+    cvEl.r.addEventListener("click",()=>cvReset(true));
+    cvEl.a.addEventListener("click",()=>{CV.auto=!CV.auto;cvEl.a.setAttribute("aria-pressed",CV.auto);CV.needs=true;});
+    cvEl.e.addEventListener("click",()=>{CV.epsOn=!CV.epsOn;cvEl.e.setAttribute("aria-pressed",CV.epsOn);cvApply();});
+    d.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){e.preventDefault();cvClose();return;}
+      if(e.key==="Tab"){const f=[...d.querySelectorAll("button,canvas[tabindex]")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+    cvControls(cvEl.c);
+    new ResizeObserver(()=>cvSize()).observe(cvEl.s);
+    cvText();
+  }
+  function cvText(){
+    if(!cvEl.root)return;
+    cvEl.k.textContent=T(CVT.kick);cvEl.t.textContent=T(CVT.title);cvEl.x.textContent="✕";cvEl.x.setAttribute("aria-label",T(CVT.close));
+    cvEl.c.setAttribute("aria-label",T(CVT.alt));cvEl.h.textContent=T(CVT.hint);
+    cvEl.r.innerHTML=`↺ <span class="lg">${T(CVT.reset)}</span><span class="sm">${T(CVT.resetS)}</span>`;cvEl.a.innerHTML=`⟳ <span class="lg">${T(CVT.auto)}</span><span class="sm">${T(CVT.autoS)}</span>`;cvEl.e.innerHTML=`◌ ${T(CVT.eps)}`;
+    cvEl.r.setAttribute("aria-label",T(CVT.reset));cvEl.a.setAttribute("aria-label",T(CVT.auto));
+    CELL_ITEMS.forEach((it,k)=>{cvEl.pins[k].setAttribute("aria-label",T(it.name));cvEl.chips[k].querySelector("span").textContent=T(it.name);});
+    cvEl.n.innerHTML=T(CVT.note);cvInfo();
+  }
+  function cvInfo(){
+    cvEl.chips.forEach((c,k)=>c.setAttribute("aria-pressed",CELL_ITEMS[k].id===CV.sel));
+    cvEl.pins.forEach((c,k)=>c.classList.toggle("on",CELL_ITEMS[k].id===CV.sel));
+    const it=CELL_ITEMS.find(i=>i.id===CV.sel);
+    cvEl.i.innerHTML=it?`<h3 style="color:${it.col}">${it.n} · ${esc(T(it.name))}</h3><p class="tags"><span class="t1">${T(CVT.doc)}</span><span class="t2">${T(CVT.sch)}</span></p><p>${T(it.txt)}</p><p class="src">${T(CVT.src)} : ${esc(it.src)}</p>`:`<p>${T(CVT.intro)}</p><p class="src">${T(CVT.hintG)} <span class="kbd">${T(CVT.hintK)}</span></p>`;
+  }
+  function cvSelect(id){CV.sel=id;cvInfo();cvApply();
+    const it=CELL_ITEMS.find(i=>i.id===id);
+    if(it&&it.surface){const a=V(...it.anchor).normalize();cvGoto({az:Math.atan2(a.x,a.z),pol:Math.max(.5,Math.min(2.6,Math.acos(a.y))),r:CV.r0*.86,tx:0,ty:0,tz:0},true);}
+  }
+
+  /* --- caméra orbitale maison : un doigt tourne, deux doigts zooment et déplacent ; légère inertie --- */
+  const O={az:.6,pol:1.28,r:15.5,tx:0,ty:0,tz:0,vaz:0,vpol:0},cvCam=new THREE.PerspectiveCamera(38,1,.1,100);
+  let tw=null;
+  const clampO=()=>{O.pol=Math.max(.15,Math.min(Math.PI-.15,O.pol));O.r=Math.max(CV.r0*.32,Math.min(CV.r0*1.7,O.r));O.tx=Math.max(-3.5,Math.min(3.5,O.tx));O.ty=Math.max(-3.5,Math.min(3.5,O.ty));O.tz=Math.max(-3.5,Math.min(3.5,O.tz));};
+  function cvGoto(to,smooth){
+    if(reduce||!smooth){Object.assign(O,to,{vaz:0,vpol:0});clampO();tw=null;CV.needs=true;return;}
+    let da=to.az-O.az;da=Math.atan2(Math.sin(da),Math.cos(da));tw={t0:performance.now(),dur:600,from:{az:O.az,pol:O.pol,r:O.r,tx:O.tx,ty:O.ty,tz:O.tz},to:Object.assign({},to,{az:O.az+da})};O.vaz=O.vpol=0;CV.needs=true;}
+  function cvReset(smooth){cvGoto({az:.6,pol:1.28,r:CV.r0,tx:0,ty:0,tz:0},smooth);CV.sel=null;cvInfo();cvApply();}
+  function cvControls(el){
+    const ptr=new Map();let last=null,tap=0,tapX=0,tapY=0,moved=0;
+    const two=()=>{const p=[...ptr.values()];return {d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};};
+    el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,s:e.shiftKey});tw=null;O.vaz=O.vpol=0;moved=0;if(ptr.size===2)last=two();});
+    el.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
+      if(ptr.size===1){
+        if(p.b===2||p.s){const k=O.r*.0021;O.tx-=dx*k*Math.cos(O.az);O.tz+=dx*k*Math.sin(O.az);O.ty+=dy*k;}
+        else{O.az-=dx*.0085;O.pol-=dy*.0085;O.vaz=-dx*.0085;O.vpol=-dy*.0085;}
+        p.x=e.clientX;p.y=e.clientY;
+      }else if(ptr.size===2){p.x=e.clientX;p.y=e.clientY;const n=two();if(last&&n.d>0){O.r*=last.d/n.d;const k=O.r*.0021,mx=n.x-last.x;O.tx-=mx*k*Math.cos(O.az);O.tz+=mx*k*Math.sin(O.az);O.ty+=(n.y-last.y)*k;}last=n;}
+      clampO();CV.needs=true;e.preventDefault();});
+    const up=e=>{ptr.delete(e.pointerId);last=null;
+      if(ptr.size===0&&moved<8){const now=performance.now();
+        if(now-tap<320&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<30){cvReset(true);tap=0;}else{tap=now;tapX=e.clientX;tapY=e.clientY;}}
+      if(reduce){O.vaz=O.vpol=0;}};
+    el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+    el.addEventListener("wheel",e=>{e.preventDefault();tw=null;O.r*=Math.exp(e.deltaY*(e.ctrlKey?.01:.0012));clampO();CV.needs=true;},{passive:false});
+    el.addEventListener("contextmenu",e=>e.preventDefault());
+    el.addEventListener("keydown",e=>{const s=.12;let h=true;
+      if(e.key==="ArrowLeft")O.az-=s;else if(e.key==="ArrowRight")O.az+=s;else if(e.key==="ArrowUp")O.pol-=s;else if(e.key==="ArrowDown")O.pol+=s;
+      else if(e.key==="+"||e.key==="=")O.r*=.9;else if(e.key==="-"||e.key==="_")O.r/=.9;else if(e.key==="0")cvReset(true);else h=false;
+      if(h){e.preventDefault();tw=null;clampO();CV.needs=true;}});
+  }
+  function cvSize(){
+    if(!CV.renderer)return;const w=cvEl.s.clientWidth,h=cvEl.s.clientHeight;if(!w||!h)return;
+    CV.renderer.setPixelRatio(Math.min(devicePixelRatio,2));CV.renderer.setSize(w,h,false);cvCam.aspect=w/h;cvCam.updateProjectionMatrix();
+    const asp=w/h,r0=15.8/Math.min(1,asp*.92),first=!CV.r0;CV.r0=r0;if(first){O.r=r0;}else clampO();CV.needs=true;
+  }
+  const v3=new THREE.Vector3();
+  function cvFrame(){
+    CV.raf=requestAnimationFrame(cvFrame);
+    if(tw){const k=Math.min(1,(performance.now()-tw.t0)/tw.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      for(const key of ["az","pol","r","tx","ty","tz"])O[key]=tw.from[key]+(tw.to[key]-tw.from[key])*e;if(k>=1)tw=null;CV.needs=true;}
+    if(!reduce&&(Math.abs(O.vaz)>1e-4||Math.abs(O.vpol)>1e-4)&&!tw){O.az+=O.vaz;O.pol+=O.vpol;O.vaz*=.93;O.vpol*=.93;clampO();CV.needs=true;}
+    if(CV.auto&&!reduce){O.az+=.004;CV.needs=true;}
+    if(!CV.needs)return;CV.needs=false;
+    const sp=Math.sin(O.pol);cvCam.position.set(O.tx+O.r*sp*Math.sin(O.az),O.ty+O.r*Math.cos(O.pol),O.tz+O.r*sp*Math.cos(O.az));
+    cvCam.lookAt(O.tx,O.ty,O.tz);CV.renderer.render(CV.scene,cvCam);
+    const w=cvEl.s.clientWidth,h=cvEl.s.clientHeight,cd=cvCam.position.clone().sub(v3.set(O.tx,O.ty,O.tz)).normalize();
+    CELL_ITEMS.forEach((it,k)=>{v3.set(...it.anchor).project(cvCam);const b=cvEl.pins[k];
+      b.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-50%)`;
+      const back=it.surface&&V(...it.anchor).normalize().dot(cd)<-.1;b.classList.toggle("back",back);});
+  }
+  function cvOpen(opener){
+    if(!CV.ready)return;
+    if(!cvEl.root)cvBuildDom();
+    CV.opener=opener||document.activeElement;VIEW.open=true;
+    cvEl.root.hidden=false;document.documentElement.classList.add("cv-lock");
+    try{
+      CV.renderer=new THREE.WebGLRenderer({canvas:cvEl.c,antialias:true,alpha:true});CV.renderer.setClearColor(0x000000,0);
+    }catch(err){cvClose();return;}
+    if(!CV.scene){CV.model=buildCell();CV.scene=new THREE.Scene();CV.scene.add(CV.model.grp);}
+    CV.r0=0;cvSize();Object.assign(O,{az:.6,pol:1.28,tx:0,ty:0,tz:0,vaz:0,vpol:0,r:CV.r0});CV.sel=null;CV.auto=false;cvEl.a.setAttribute("aria-pressed",false);
+    CV.epsOn=true;cvEl.e.setAttribute("aria-pressed",true);cvInfo();cvApply();CV.needs=true;
+    cancelAnimationFrame(CV.raf);cvFrame();cvEl.x.focus({preventScroll:true});
+  }
+  function cvClose(){
+    VIEW.open=false;cancelAnimationFrame(CV.raf);
+    if(CV.renderer){CV.renderer.dispose();try{CV.renderer.forceContextLoss();}catch(e){}CV.renderer=null;}
+    if(cvEl.root)cvEl.root.hidden=true;document.documentElement.classList.remove("cv-lock");
+    if(CV.opener&&CV.opener.focus)CV.opener.focus({preventScroll:true});
+  }
+  const _onLang=onLang;onLang=()=>{_onLang();cvText();};
+  CV.ready=true;window.__openCell=cvOpen;
+  if(window.__cellWanted){window.__cellWanted=false;cvOpen(null);}
+
 }catch(err){ document.body.classList.add("nogl"); document.getElementById("gl").style.display="none"; if(window.console)console.error(err); }
+}
+/* chargement différé de Three.js : le texte s'affiche d'abord, la 3D arrive ensuite */
+const THREE_SRC="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+function loadThree(){
+  if(window.THREE) return init3D();
+  const s=document.createElement("script"); s.src=THREE_SRC; s.async=true; s.onload=init3D;
+  s.onerror=()=>document.body.classList.add("nogl"); document.head.appendChild(s);
+}
+requestAnimationFrame(()=>setTimeout(loadThree,0));
 }
 </script>
 </body>
